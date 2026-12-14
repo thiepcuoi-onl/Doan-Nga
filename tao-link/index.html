@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff6f6">
+<title>Tạo link thiệp mời · Nga &amp; Lân</title>
+<style>
+@font-face { font-family: "Lora"; src: url("/Doan-Nga/mau-thiep/fonts/Lora-Public-v1.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alex Brush"; src: url("/Doan-Nga/mau-thiep/fonts/AlexBrush-Public-v1.woff2") format("woff2"); font-display: swap; }
+:root {
+  --accent: #933845; --accent-hover: #7d2e3a; --rose: #cb5d6c;
+  --bg: #fff6f6; --card: #ffffff; --line: #f0d9dc; --soft: #fdecee;
+  --text: #403b35; --muted: #7a6a6c; --ok: #3f7a4f;
+  --radius: 14px; --gap: 16px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Lora", Georgia, serif; }
+main { max-width: 600px; margin: 0 auto; padding: 24px 16px calc(96px + env(safe-area-inset-bottom)); }
+header { text-align: center; margin-bottom: 20px; }
+.couple { font-family: "Alex Brush", cursive; font-size: 44px; line-height: 1.1; color: var(--accent); margin: 0; font-weight: 400; }
+.subtitle { margin: 6px 0 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--gap); margin-bottom: var(--gap); }
+.card h2 { margin: 0 0 4px; font-size: 17px; color: var(--accent); font-weight: 600; }
+.hint { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--text); background: #fffdfd; resize: vertical; }
+textarea:focus, button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+textarea:focus { border-color: var(--rose); }
+#names { min-height: 132px; }
+#message { min-height: 96px; font-size: 15px; }
+code { background: var(--soft); color: var(--accent); padding: 1px 5px; border-radius: 5px; font-size: 13px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn { appearance: none; border: 1px solid var(--accent); background: var(--card); color: var(--accent); border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; transition: background .15s, color .15s, transform .05s; }
+.btn:hover { background: var(--soft); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.quiet { border-color: transparent; background: transparent; color: var(--muted); padding-inline: 10px; }
+.btn.quiet:hover { color: var(--accent); background: var(--soft); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+.general { display: flex; gap: 8px; align-items: center; }
+.url { flex: 1; min-width: 0; font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 24px 0 10px; flex-wrap: wrap; }
+.list-head h2 { margin: 0; font-size: 17px; color: var(--accent); }
+.count { color: var(--muted); font-size: 14px; font-weight: 400; }
+ul#guests { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.guest { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.guest.sent { border-color: #cfe3d4; background: #fbfefb; }
+.guest-top { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.guest-name { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sent-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; }
+.sent-toggle input { width: 18px; height: 18px; accent-color: var(--ok); margin: 0; }
+.guest.sent .sent-toggle { color: var(--ok); }
+.guest .url { display: block; margin-bottom: 10px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.actions .btn { flex: 1 1 auto; }
+.empty { text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px 16px; font-size: 14.5px; background: #fffafa; }
+.warn { color: #9a5b16; font-size: 13.5px; margin: 8px 0 0; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); background: var(--text); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 32px); text-align: center; z-index: 10; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.error { background: #8a2a2a; }
+footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
+footer a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 class="couple">Nga &amp; Lân</h1>
+    <p class="subtitle">Tạo link thiệp mời · Nhà gái</p>
+  </header>
+
+  <section class="card" aria-labelledby="names-title">
+    <h2 id="names-title">Danh sách khách mời</h2>
+    <p class="hint">Mỗi dòng một khách. Tên này sẽ hiện sau chữ <em>Thân Mời</em> trên bìa thiệp và điền sẵn vào sổ lưu bút. Ví dụ: <em>Anh Tuấn &amp; gia đình</em>, <em>Cô Lan</em>.</p>
+    <textarea id="names" aria-labelledby="names-title" autocomplete="off" spellcheck="false" placeholder="Anh Tuấn &amp; gia đình&#10;Chị Hoa&#10;Bạn Minh"></textarea>
+    <p class="warn" id="dupes" hidden></p>
+  </section>
+
+  <details class="card" id="message-card">
+    <summary><strong style="color:var(--accent)">Lời nhắn gửi kèm</strong> <span class="count">(bấm để sửa)</span></summary>
+    <p class="hint" style="margin-top:10px">Dùng khi bấm <strong>Sao chép lời mời</strong> hoặc <strong>Gửi</strong>. <code>{ten}</code> được thay bằng tên khách, <code>{link}</code> bằng link thiệp riêng.</p>
+    <label for="message">Nội dung lời nhắn</label>
+    <textarea id="message"></textarea>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn quiet" id="reset-message">Khôi phục mặc định</button></div>
+  </details>
+
+  <section class="card" aria-labelledby="general-title">
+    <h2 id="general-title">Link chung</h2>
+    <p class="hint">Không ghi tên khách: dùng để đăng lên nhóm hoặc gửi nhiều người.</p>
+    <div class="general">
+      <span class="url" id="general-url"></span>
+      <button type="button" class="btn" id="copy-general">Sao chép</button>
+    </div>
+  </section>
+
+  <div class="list-head">
+    <h2>Link từng khách <span class="count" id="count"></span></h2>
+    <div class="row">
+      <button type="button" class="btn quiet" id="copy-all" disabled>Sao chép tất cả</button>
+    </div>
+  </div>
+  <ul id="guests"></ul>
+  <p class="empty" id="empty">Nhập tên khách ở ô phía trên, link riêng cho từng người sẽ hiện ở đây.</p>
+
+  <footer><a id="view-invite" href="/Doan-Nga/" target="_blank" rel="noopener">Xem thiệp</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const CONFIG = {"id": "nga-lan-nha-gai", "invitePath": "/Doan-Nga/", "shareTitle": "Thiệp cưới Đoàn Thị Nga & Nguyễn Đình Lân", "defaultMessage": "Trân trọng kính mời {ten} tới dự bữa cơm thân mật mừng lễ vu quy của Đoàn Thị Nga & Nguyễn Đình Lân.\nThời gian: 16:30 Thứ Bảy, ngày 26/12/2026 (tức ngày 18/11 năm Bính Ngọ)\nĐịa điểm: gia đình nhà gái, Thôn Yên Duyệt, xã Quảng Bị, TP. Hà Nội\nThiệp mời: {link}"};
+  // Absolute path injected at build time, so the page works with or without a trailing slash.
+  const INVITE_URL = new URL(CONFIG.invitePath, location.origin).href;
+  const KEY = "tao-link:" + CONFIG.id;
+  const $ = (id) => document.getElementById(id);
+  const names = $("names"), message = $("message"), list = $("guests");
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(KEY + ":" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(KEY + ":" + k, JSON.stringify(v)); } catch {} },
+  };
+  let sent = store.get("sent", {});
+
+  const MAX = 80;
+  const clean = (s) => s.normalize("NFC").replace(/\s+/g, " ").trim();
+  const keyOf = (name) => name.toLocaleLowerCase("vi");
+  const linkFor = (name) => {
+    const u = new URL(INVITE_URL);
+    if (name) u.searchParams.set("moi", name);
+    return u.href;
+  };
+  // One pass with a replacer function: no "$&" surprises, and a name containing "{link}" stays as typed.
+  const fillTemplate = (tpl, name, link) =>
+    tpl.replace(/\{(ten|link)\}/g, (_, k) => (k === "ten" ? name || "quý khách" : link));
+  const messageFor = (name) => fillTemplate(message.value, name, linkFor(name));
+  // For navigator.share the link goes in `url`; drop the {link} line so apps that join text + url don't show it twice.
+  const shareTextFor = (name) => fillTemplate(
+    message.value.split("\n").filter((l) => !l.includes("{link}")).join("\n").trim(), name, "");
+
+  let toastTimer;
+  function toast(text, error) {
+    const t = $("toast");
+    t.textContent = text;
+    t.classList.toggle("error", !!error);
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      ta.remove();
+      return ok;
+    }
+  }
+
+  function parseNames() {
+    const seen = new Set(), out = [], dupes = [], long = [];
+    for (const line of names.value.split(/\r?\n/)) {
+      let n = clean(line);
+      if (!n) continue;
+      if (Array.from(n).length > MAX) { long.push(n); n = Array.from(n).slice(0, MAX).join(""); }
+      const k = keyOf(n);
+      if (seen.has(k)) { dupes.push(n); continue; }
+      seen.add(k);
+      out.push(n);
+    }
+    return { out, dupes, long };
+  }
+
+  let current = [];
+  function updateCount() {
+    const done = current.filter((n) => sent[keyOf(n)]).length;
+    $("count").textContent = current.length ? `· ${current.length} khách, đã gửi ${done}` : "";
+  }
+
+  // Updates one row in place (no re-render), so focus and scroll position stay where they are.
+  function setSent(li, name, value) {
+    if (value) sent[keyOf(name)] = true; else delete sent[keyOf(name)];
+    store.set("sent", sent);
+    li.classList.toggle("sent", value);
+    li.querySelector("input[type=checkbox]").checked = value;
+    updateCount();
+  }
+
+  function button(label, cls, aria, onClick) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn" + (cls ? " " + cls : "");
+    b.textContent = label;
+    b.setAttribute("aria-label", aria);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function render() {
+    const { out, dupes, long } = parseNames();
+    current = out;
+    store.set("names", names.value);
+    const warns = [];
+    if (dupes.length) warns.push("Đã bỏ qua tên trùng: " + dupes.join(", "));
+    if (long.length) warns.push(`Tên dài hơn ${MAX} ký tự đã được cắt bớt.`);
+    $("dupes").hidden = !warns.length;
+    $("dupes").textContent = warns.join(" ");
+    $("empty").hidden = out.length > 0;
+    $("copy-all").disabled = out.length === 0;
+    updateCount();
+
+    list.replaceChildren(...out.map((name) => {
+      const li = document.createElement("li");
+      li.className = "guest" + (sent[keyOf(name)] ? " sent" : "");
+      li.setAttribute("role", "group");
+      li.setAttribute("aria-label", name);
+
+      const top = document.createElement("div");
+      top.className = "guest-top";
+      const nm = document.createElement("span");
+      nm.className = "guest-name";
+      nm.textContent = name;
+      nm.title = name;
+      const tog = document.createElement("label");
+      tog.className = "sent-toggle";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!sent[keyOf(name)];
+      cb.setAttribute("aria-label", "Đã gửi cho " + name);
+      cb.addEventListener("change", () => setSent(li, name, cb.checked));
+      tog.append(cb, document.createTextNode("Đã gửi"));
+      top.append(nm, tog);
+
+      const url = document.createElement("span");
+      url.className = "url";
+      url.textContent = linkFor(name);
+      url.title = linkFor(name);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      actions.append(button("Sao chép lời mời", "primary", "Sao chép lời mời cho " + name, async () => {
+        if (await copy(messageFor(name))) { setSent(li, name, true); toast("Đã sao chép lời mời cho " + name); }
+        else toast("Không sao chép được, hãy giữ và chọn link để copy", true);
+      }));
+      if (navigator.share) {
+        actions.append(button("Gửi…", "", "Gửi thiệp cho " + name, async () => {
+          try {
+            await navigator.share({ title: CONFIG.shareTitle, text: shareTextFor(name), url: linkFor(name) });
+            setSent(li, name, true);
+          } catch (e) { if (e && e.name !== "AbortError") toast("Không mở được chia sẻ", true); }
+        }));
+      }
+      actions.append(button("Chỉ link", "quiet", "Sao chép link của " + name, async () => {
+        if (await copy(linkFor(name))) toast("Đã sao chép link của " + name);
+        else toast("Không sao chép được", true);
+      }));
+      const view = document.createElement("a");
+      view.className = "btn quiet";
+      view.href = linkFor(name);
+      view.target = "_blank";
+      view.rel = "noopener";
+      view.textContent = "Xem thử";
+      view.setAttribute("aria-label", "Xem thử thiệp của " + name);
+      actions.append(view);
+
+      li.append(top, url, actions);
+      return li;
+    }));
+  }
+
+  // Init
+  names.value = store.get("names", "");
+  message.value = store.get("message", CONFIG.defaultMessage);
+  $("general-url").textContent = INVITE_URL;
+  $("general-url").title = INVITE_URL;
+
+  let t;
+  names.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 150); });
+  message.addEventListener("input", () => store.set("message", message.value));
+  $("reset-message").addEventListener("click", () => { message.value = CONFIG.defaultMessage; store.set("message", message.value); toast("Đã khôi phục lời nhắn mặc định"); });
+  $("copy-general").addEventListener("click", async () => {
+    const ok = await copy(INVITE_URL);
+    toast(ok ? "Đã sao chép link chung" : "Không sao chép được", !ok);
+  });
+  $("copy-all").addEventListener("click", async () => {
+    const { out } = parseNames();
+    const ok = await copy(out.map((n) => `${n}: ${linkFor(n)}`).join("\n"));
+    toast(ok ? `Đã sao chép ${out.length} link` : "Không sao chép được", !ok);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
