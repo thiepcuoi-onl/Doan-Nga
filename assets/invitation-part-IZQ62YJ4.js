@@ -1,0 +1,1 @@
+function r(n,u){let t=Math.imul(n+1,668265261)^Math.imul(u+1,374761393);return t=Math.imul(t^t>>>15,2246822507),t=Math.imul(t^t>>>13,3266489909),((t^t>>>16)>>>0)/4294967296}function e(n,u=2){let t=10**u;return Math.round(n*t)/t}export{r as a,e as b};

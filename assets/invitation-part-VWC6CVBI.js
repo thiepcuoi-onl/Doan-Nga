@@ -1,0 +1,1 @@
+var t="Thi\u1EC7p \u0110\u1EB9p Online";var o="thiepdep.online",n=`https://${o}`,p="https://www.facebook.com/profile.php?id=61595548170602";var r="/brand/logo-header-96-v2.png";var e="/brand/wordmark-stacked-red-360-v4.webp";export{t as a,o as b,n as c,p as d,r as e,e as f};

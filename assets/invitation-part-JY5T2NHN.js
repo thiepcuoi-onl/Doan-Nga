@@ -1,0 +1,1 @@
+import{a as d}from"./invitation-part-DOHZM6J6.js";import{c}from"./invitation-part-FRFDU3K2.js";var e=c(d(),1);function p({controlled:t,default:r,name:f,state:u="value"}){let{current:n}=e.useRef(t!==void 0),[i,l]=e.useState(r),s=n&&t!==void 0?t:i,a=e.useCallback(o=>{n||l(o)},[]);return[s,a]}export{p as a};

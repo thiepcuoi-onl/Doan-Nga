@@ -1,0 +1,1 @@
+import{a as n}from"./invitation-part-DOHZM6J6.js";import{c as e}from"./invitation-part-FRFDU3K2.js";var t=e(n(),1),o=t.createContext(void 0);function i(){return t.useContext(o)?.direction??"ltr"}export{i as a};

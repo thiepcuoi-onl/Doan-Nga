@@ -1,0 +1,1 @@
+var n=new Map,o=new Map;function s(e,i){let t=n.get(e)??new Set;return n.set(e,t),t.add(i),()=>{t.delete(i),t.size||n.delete(e)}}function d(){o.clear();for(let[e,i]of n){let t=[...i].find(r=>!r.ended&&Number.isFinite(r.currentTime)&&r.currentTime>.01);t&&o.set(e,t.currentTime)}}function u(e){return o.get(e)??0}export{s as a,d as b,u as c};

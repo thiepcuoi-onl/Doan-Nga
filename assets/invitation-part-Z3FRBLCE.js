@@ -1,0 +1,1 @@
+import{a as s}from"./invitation-part-DOHZM6J6.js";import{a as n}from"./invitation-part-TSDW5SLV.js";import{c as t}from"./invitation-part-FRFDU3K2.js";var e=t(s()),u=t(n()),o=(0,e.createContext)(null);function l({value:r,children:i}){return(0,u.jsx)(o.Provider,{value:r,children:i})}function c(){return(0,e.useContext)(o)}export{l as a,c as b};

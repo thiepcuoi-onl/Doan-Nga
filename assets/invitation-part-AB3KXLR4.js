@@ -1,0 +1,1 @@
+var t=n=>typeof n=="string"&&n.trim().length>0;function r(n){return n?t(n.father)||t(n.mother)||t(n.address):!1}function a(n,e="\xD4ng B\xE0"){return r(n)?(t(n?.parentTitle)?(n?.parentTitle).trim():"")||e:""}function f(n,e){return r(n)||r(e)}export{r as a,a as b,f as c};

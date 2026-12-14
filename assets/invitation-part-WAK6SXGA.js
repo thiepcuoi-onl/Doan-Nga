@@ -1,0 +1,1 @@
+import{H as r}from"./invitation-part-E2PD7WD5.js";import{a as i}from"./invitation-part-DOHZM6J6.js";import{c as s}from"./invitation-part-FRFDU3K2.js";var o=s(i(),1);var N=o.forwardRef(function(e,a){let{className:c,render:l,orientation:t="horizontal",style:m,...n}=e;return r("div",e,{state:{orientation:t},ref:a,props:[{role:"separator","aria-orientation":t},n]})});export{N as a};

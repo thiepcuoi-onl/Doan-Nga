@@ -1,0 +1,1 @@
+import{a as n}from"./invitation-part-DOHZM6J6.js";import{c as t}from"./invitation-part-FRFDU3K2.js";var e=t(n(),1),o=e.createContext(void 0),s={disableStyleElements:!1};function C(){return e.useContext(o)??s}export{C as a};
